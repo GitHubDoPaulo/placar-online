@@ -1,0 +1,10 @@
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Flask-SocketIO==5.3.6
+python-socketio==5.11.2
+python-engineio==4.9.1
+gunicorn==22.0.0
+
+# Só é necessário se você for usar PostgreSQL em produção (veja o README).
+# Para rodar localmente com SQLite, pode deixar comentado.
+# psycopg2-binary==2.9.9

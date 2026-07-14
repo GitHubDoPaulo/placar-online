@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Placar Ao Vivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="stadium-glow"></div>
+
+<header class="topbar">
+  <div class="topbar__brand">
+    <span class="topbar__dot" id="status-dot"></span>
+    <span class="topbar__label">PLACAR <span class="topbar__label-accent">AO VIVO</span></span>
+  </div>
+  <div class="topbar__meta" id="status-text">conectando…</div>
+</header>
+
+<main class="court">
+
+  <section class="board" aria-label="Placar da partida">
+
+    <article class="team team--a" data-jogador="1">
+      <div class="team__plate">
+        <input class="team__name" id="nome1" maxlength="60" spellcheck="false" value="Jogador 1" aria-label="Nome do jogador 1">
+        <span class="team__wins"><strong id="vitorias1">0</strong> vitórias</span>
+      </div>
+
+      <div class="team__readout" id="flash1">
+        <span class="team__score" id="pontos1">00</span>
+      </div>
+
+      <div class="team__controls">
+        <button class="btn btn--minus" data-jogador="1" data-acao="remover" aria-label="Remover ponto do jogador 1">–</button>
+        <button class="btn btn--plus" data-jogador="1" data-acao="adicionar" aria-label="Adicionar ponto ao jogador 1">+</button>
+      </div>
+    </article>
+
+    <div class="board__center">
+      <span class="board__vs">VS</span>
+      <span class="board__meta">até <strong>30</strong> pontos</span>
+    </div>
+
+    <article class="team team--b" data-jogador="2">
+      <div class="team__plate">
+        <input class="team__name" id="nome2" maxlength="60" spellcheck="false" value="Jogador 2" aria-label="Nome do jogador 2">
+        <span class="team__wins"><strong id="vitorias2">0</strong> vitórias</span>
+      </div>
+
+      <div class="team__readout" id="flash2">
+        <span class="team__score" id="pontos2">00</span>
+      </div>
+
+      <div class="team__controls">
+        <button class="btn btn--minus" data-jogador="2" data-acao="remover" aria-label="Remover ponto do jogador 2">–</button>
+        <button class="btn btn--plus" data-jogador="2" data-acao="adicionar" aria-label="Adicionar ponto ao jogador 2">+</button>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="panel panel--actions" aria-label="Ações do placar">
+    <button class="chip" id="btn-zerar-pontos">Zerar pontuação</button>
+    <button class="chip" id="btn-zerar-vitorias">Zerar vitórias</button>
+    <button class="chip chip--danger" id="btn-reiniciar">Reiniciar tudo</button>
+  </section>
+
+  <section class="panel panel--historico" aria-label="Histórico de partidas">
+    <div class="panel__header">
+      <h2>Histórico de partidas</h2>
+      <button class="chip chip--ghost" id="btn-limpar-historico">Limpar histórico</button>
+    </div>
+    <div class="historico__lista" id="historico-lista">
+      <p class="historico__vazio" id="historico-vazio">Nenhuma partida registrada ainda.</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
